@@ -4,8 +4,8 @@ Copy a template below when creating a new page. Keep page names in the same form
 
 | Page type | Page name format | After creating it |
 |---|---|---|
-| Meeting minutes | `Meeting YYYY-MM-DD` | Add a row to [[Meeting Minutes]] and update [[Home]] |
-| Lab log | `Lab Log YYYY-MM-DD` | Add a row to [[Lab Logs]] and update [[Home]] |
+| Meeting minutes | `Meeting YYYY_MM_DD` | Add a row to [[Meeting Minutes]] and update [[Home]] |
+| Lab log | `Lab Log YYYY_MM_DD` | Add a row to [[Lab Logs]] and update [[Home]] |
 
 ---
 
@@ -48,7 +48,7 @@ Copy a template below when creating a new page. Keep page names in the same form
 
 ---
 
-**Related:** [[Lab Log YYYY-MM-DD]] · Back to [[Meeting Minutes]]
+**Related:** [[Lab Log YYYY_MM_DD]] · Back to [[Meeting Minutes]]
 ```
 
 ---
@@ -93,5 +93,5 @@ Copy a template below when creating a new page. Keep page names in the same form
 
 ---
 
-**Related:** [[Meeting YYYY-MM-DD]] · Back to [[Lab Logs]]
+**Related:** [[Meeting YYYY_MM_DD]] · Back to [[Lab Logs]]
 ```
