@@ -8,7 +8,7 @@ Each meeting has its own page named `Meeting YYYY-MM-DD`. To add a new one, copy
 
 | Date | Page | Attendees | Key outcomes |
 |---|---|---|---|
-| 21 Oct 2026 | [[Meeting 2026-10-21]] | Siddesh, Rufus, Tireni, Adhiraj, Zhuolun, Srijoni, Abhinav | 4 smart plugs (2 types) found; printers can go on separate routers; prior-work presentation planned |
+| 21 Oct 2026 | [[Meeting 2026_10_21]] | Siddesh, Rufus, Tireni, Adhiraj, Zhuolun, Srijoni, Abhinav | 4 smart plugs (2 types) found; printers can go on separate routers; prior-work presentation planned |
 
 ---
 
