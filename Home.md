@@ -32,7 +32,7 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 | Type | Page | Summary |
 |---|---|---|
-| Meeting | [[Meeting 2026_10_27]] | Smart plugs, printer networks, prior-work presentation |
+| Meeting | [[Meeting 2026_10_21]] | Smart plugs, printer networks, prior-work presentation |
 | Lab session | [[Lab Log 2026_10_23]] | Moonraker access, Python logger, Shelly plug, 2 test prints |
 
 ---
