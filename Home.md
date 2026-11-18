@@ -16,15 +16,17 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 ---
 
-## Current status (Week 4)
+## Current status (Week 8)
 
 | Area | Status |
 |---|---|
-| Current focus | T1 Hardware, T2 Hardware review, T3 I-EPOS, T15 Related work |
-| Printer data (K2 Plus, Moonraker API) | Working |
-| Power data (Shelly Plus plug) | Working |
-| End-to-end logging test | Planned for next lab session |
-| Next supervisor meeting | 27 October 2026, 3:45 pm |
+| Current focus | Data collection, EDA and dashboard, failure detection research, job shop scheduling papers, Raspberry Pi setup |
+| Printer data: K2 Plus and K1 (Moonraker) | Working, logger hosted on each printer |
+| Printer data: Prusa SL1S (PrusaLink) | Working, logger hosted on the K2 Plus |
+| Power data (Shelly Plus plug) | Working on the K2 Plus; plugs for K1, SL1S and CW1S on order |
+| Raspberry Pi server | Planned: will run all loggers and later control the printers |
+| Next lab session | 19 November 2026 |
+| Next supervisor meeting | 24 November 2026 |
 
 ---
 
@@ -32,8 +34,10 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 | Type | Page | Summary |
 |---|---|---|
-| Meeting | [[Meeting 2026_10_21]] | Smart plugs, printer networks, prior-work presentation |
-| Lab session | [[Lab Log 2026_10_23]] | Moonraker access, Python logger, Shelly plug, 2 test prints |
+| Meeting | [[Meeting 2026_11_18]] | Plugs ordered, Raspberry Pi, failure detection (FDM and resin), novelty check, EDA, job shop scheduling papers |
+| Lab session | [[Lab Log 2026_11_13]] | SL1S logger hosted on the K2 Plus, first resin print, 2 K1 prints, logger fixes |
+| Meeting | [[Meeting 2026_11_10]] | Held as a lab session: logger hosted on the K1, data collection |
+| Documentation | [[Printer Setup and Data Collection]] | Everything about the printers, loggers, Shelly plugs and data so far |
 
 ---
 
@@ -41,17 +45,17 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 | Task | Name | Status |
 |---|---|---|
-| T1 | Hardware familiarisation | In progress |
+| T1 | Hardware familiarisation | Nearly done (waiting on plugs) |
 | T2 | Review of other hardware | In progress |
-| T3 | Distributed optimisation / I-EPOS | Not started |
+| T3 | Distributed optimisation / I-EPOS | In progress (reading job shop scheduling papers) |
 | T4 | Distributed 3D models | Not started |
-| T5 | Baseline data collection | Not started |
+| T5 | Baseline data collection | In progress |
 | T6 | Energy consumption prediction | Not started |
 | T7 | Manufacturing plan generation | Not started |
 | T8 | Optimisation of manufacturing process | Not started |
 | T9 | Baseline vs optimised analysis | Not started |
 | T10 to T14 | Report, poster, video, publication, final demo | Not started |
-| T15 | Review of related work | In progress |
+| T15 | Review of related work | In progress (failure detection, novelty check) |
 
 ---
 
@@ -59,7 +63,7 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 | Role | Names |
 |---|---|
-| Students | Siddesh, Rufus, Mario, Adhiraj, Tireni |
+| Students | Siddesh, Rufus, Mario, Adhiraj, Tireni, Samrath |
 | Supervisors | Prof. Evangelos Pournaras, Zhuolun Li, Chuhao Qin, Srijoni Majumdar |
 | Lab | Abhinav Sharma |
 
@@ -71,6 +75,7 @@ We are building a small smart factory of 3D printers. Print jobs can be split in
 
 | Page | What's in it |
 |---|---|
+| [[Printer Setup and Data Collection]] | How we access the printers, log printer and power data, host the scripts, and download the data |
 | [[Meeting Minutes]] | All supervisor meetings, newest first |
 | [[Lab Logs]] | All lab sessions, newest first |
 | [[Templates]] | Templates for new minutes and lab logs |
