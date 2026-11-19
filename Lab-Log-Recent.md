@@ -1,6 +1,18 @@
+
+
 K1 Camera arrived and installation
 K2 Failure detection checking - found setting 
 K1 didn't have the same setting, apparently same failure detection can be achieved with the ai camera, which we have now
+
+https://store.creality.com/blogs/all/creality-k2-plus-error-code-troubleshooting
+
+K2 Camera test print failed - nozzle dragged the model around but the printer did not detect this
+
+Resin Printer data found on the k2's log
+
+K2 printer kept messing up so put it on self calibration
+
+Showcase videos of one fail - others did not have a video saved
 
 https://store.creality.com/blogs/all/creality-k2-plus-error-code-troubleshooting
 
