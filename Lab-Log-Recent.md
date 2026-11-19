@@ -7,3 +7,6 @@ https://store.creality.com/blogs/all/creality-k2-plus-error-code-troubleshooting
 
 https://github.com/user-attachments/assets/1769b9eb-7571-4a0a-aada-d251fe236fb9
 
+
+https://github.com/user-attachments/assets/09b859ae-e0df-4a36-8a6d-b1f47ce1b058
+
