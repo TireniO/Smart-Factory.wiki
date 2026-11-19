@@ -14,8 +14,6 @@ K2 printer kept messing up so put it on self calibration
 
 Showcase videos of one fail - others did not have a video saved
 
-https://store.creality.com/blogs/all/creality-k2-plus-error-code-troubleshooting
-
 
 https://github.com/user-attachments/assets/1769b9eb-7571-4a0a-aada-d251fe236fb9
 
