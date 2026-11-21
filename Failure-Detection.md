@@ -1,6 +1,6 @@
 # Failure Detection - Why and How
 
-*Author: Siddesh, Last updated 21 November 2026.*
+*Author: Siddesh*
 
 This page explains the failure detection side feature I'm working on: what I'm trying to do, why the printers' own AI isn't enough, how my detector works, why I picked the model I did, and how I'm going to test it. Every claim has a source, listed at the bottom.
 
