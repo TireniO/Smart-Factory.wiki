@@ -125,3 +125,5 @@ My system does the next step. It pauses real prints live on our Klipper printers
 - wangdada. 2025. *3D printing failure detection.* [Dataset]. Roboflow Universe. CC BY 4.0. Available from: https://universe.roboflow.com/wangdada/3d-printing-failure-detection-wwufu
 - Wang, X., Yan, C. and Li, X. 2026. Comparative evaluation of YOLO and RT-DETR models for real-time defect detection in wood-based 3D printing. *Scientific Reports*. Available from: https://www.nature.com/articles/s41598-026-41855-y
 - Zárate, R. 2026. *Week 16: wildcard – computer vision for 3D print failure detection.* Fab Academy, Puebla. [Online]. [Accessed 21 November 2026]. Available from: https://fabacademy.org/2026/labs/puebla/students/rodrigo-zarate/assignments/week16.html
+
+**Related:** [[Raspberry Pi Setup]]
