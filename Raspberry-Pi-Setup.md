@@ -1,6 +1,6 @@
 # Raspberry Pi - Setup and Failure Detection
 
-*Written by Siddesh. Last updated 21 November 2026.*
+*Author: Siddesh*
 
 This page explains what the Raspberry Pi is for, what hardware we're using, how I'm setting it up, and how the failure detector will run on it. For why we're doing failure detection at all, and the research behind it, see the [[Failure Detection]] page.
 
