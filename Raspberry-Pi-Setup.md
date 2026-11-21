@@ -145,3 +145,5 @@ If you're helping with any of these, please put your name beside the task in the
 - The Pi Hut. no date. *Raspberry Pi 5 Starter Kit.* [Online]. [Accessed 21 November 2026]. Available from: https://thepihut.com
 - wangdada. 2025. *3D printing failure detection.* [Dataset]. Roboflow Universe. CC BY 4.0. Available from: https://universe.roboflow.com/wangdada/3d-printing-failure-detection-wwufu
 - Zárate, R. 2026. *Week 16: wildcard – computer vision for 3D print failure detection.* Fab Academy, Puebla. [Online]. [Accessed 21 November 2026]. Available from: https://fabacademy.org/2026/labs/puebla/students/rodrigo-zarate/assignments/week16.html
+
+**Related:** [[Failure Detection]]
