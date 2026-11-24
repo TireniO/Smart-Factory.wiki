@@ -1,20 +1,20 @@
-# Lab Logs
+# Meeting Minutes
 
-All lab sessions, newest first.
+All supervisor meetings, newest first.
 
-Each session has its own page named `Lab Log YYYY_MM_DD`. To add a new one, copy the template from [[Templates]], create the page, then add a row to the table below.
-
----
-
-| Date | Page | Time in lab | Attendees | Summary |
-|---|---|---|---|---|
-| 20 Nov 2026 | [[Lab Log 2026_11_20]] | [fill] | [fill] | Collected the overnight dragon print (CSV stayed as .partial, timelapse too big so stored on Drive); scraper print failed with no timelapse saved; stringing test and overhang test on the K2 both successful; poop chute box printing on the K2; found that timelapses only save for prints over 30 layers |
-| 19 Nov 2026 | [[Lab Log 2026_11_19]] | ~3 hours | Mario, Tireni, Rufus | K1 AI camera installed; K2 Plus failure detection tested and missed a detached print being dragged by the nozzle; K2 Plus self-calibrated after repeated failures; SL1S data found in the K2 Plus logs; only some failures had saved recordings |
-| 13 Nov 2026 | [[Lab Log 2026_11_13]] | ~4 hours | Siddesh, Rufus, Mario, Adhiraj, Tireni | SL1S logger hosted on the K2 Plus via PrusaLink; 3 successful prints (1 SL1S, 2 K1); missing power values fixed (logger v1.2.1); incomplete CSV and file name fixes planned |
-| 06 Nov 2026 | [[Lab Log 2026_11_06]] | ~2.5 hours | Mario, Adhiraj, Tireni, Rufus | Power recording issue fixed with the new logger; first K1 print disrupted by a loose camera cable; resin printer preparation; scoping document started on Overleaf; extra smart plugs, K1 camera and filament requested |
-| 30 Oct 2026 | [[Lab Log 2026_10_30]] | ~3.5 hours | Siddesh, Mario, Adhiraj, Tireni | Logger hosted on the K2 Plus as an auto-starting service; Shelly plug fixed and given a fixed IP; Moonraker and Fluidd installed on the K1 |
-| 23 Oct 2026 | [[Lab Log 2026_10_23]] | ~2.5 hours | Siddesh, Rufus, Mario, Adhiraj, Tireni | Moonraker API access on the K2 Plus, Python logger, Shelly plug power logging, 2 test prints (1 failed, 1 successful) |
+Each meeting has its own page named `Meeting YYYY_MM_DD`. To add a new one, copy the template from [[Templates]], create the page, then add a row to the table below.
 
 ---
 
-**Total lab time so far:** ~15.5 hours (plus 20 Nov, once filled in)
+| Date | Page | Attendees | Key outcomes |
+|---|---|---|---|
+| 24 Nov 2026 | [[Meeting 2026_11_24]] | Siddesh, Rufus, Adhiraj, Tireni, Evangelos, Zhuolun, Abhinav | Standardise data analysis across printers; optimise a single item set against a baseline (chin rest as baseline, prosthetics as a possible set); failure detection kept in scope, capped at ~40 hours, with controlled failure reproduction and accuracy profiling |
+| 18 Nov 2026 | [[Meeting 2026_11_18]] | Siddesh, Mario, Adhiraj, Tireni, Evangelos, Zhou, Abhinav | Shelly plugs ordered; Raspberry Pi as a central server discussed; novelty of FDM and resin failure detection to be checked; failure detection used as a re-optimisation scenario; start EDA and dashboards; I-EPOS job shop scheduling papers shared |
+| 10 Nov 2026 | [[Meeting 2026_11_10]] | Siddesh, Mario, Tireni, Adhiraj, Zhuolun, Abhinav | Held as a lab session; printer logger now hosted on the K1; one model printed on the K2 Plus and data uploaded to the shared drive |
+| 04 Nov 2026 | [[Meeting 2026_11_04]] | Siddesh, Rufus, Tireni, Mario, Evangelos, Zhuolun, Abhinav | Explore energy prediction from 3D models, parallel printing by splitting models, and job scheduling as a multi-objective optimisation of time and energy; weekly meetings should show demonstrable progress |
+| 27 Oct 2026 | [[Meeting 2026_10_27]] | Siddesh, Rufus, Mario, Adhiraj, Tireni, Zhuolun | Kanban board fine, with a Gantt chart alongside; research into 3D scanners, FDM and resin printers; data collection made the top priority; work could become a conference paper |
+| 21 Oct 2026 | [[Meeting 2026_10_21]] | Siddesh, Rufus, Tireni, Adhiraj, Zhuolun, Srijoni, Abhinav | 4 smart plugs (2 types) found; printers can go on separate routers to get around eduroam; prior-work presentation planned; research question to be drafted |
+
+---
+
+**Next meeting:** 2 December 2026, 3:45 pm
