@@ -443,20 +443,13 @@ The K1 has a Creality AI camera installed. We can use the MJPEG streamer already
    ```bash
    ssh root@192.168.1.4
    ```
-
-   Enter the root password from the printer's touchscreen.
-
 3. Once logged in, run:
 
    ```bash
    mjpg_streamer -i "/usr/lib/mjpg-streamer/input_memfd.so -t 0" -o "/usr/lib/mjpg-streamer/output_http.so -p 8080 -n"
    ```
 
-   This reads the main camera's existing feed and serves it on port 8080. Keep the terminal open.
-
 4. Open [http://192.168.1.4:8080/?action=stream](http://192.168.1.4:8080/?action=stream) in your browser to view the live feed.
-5. If you only want a single image, use [http://192.168.1.4:8080/?action=snapshot](http://192.168.1.4:8080/?action=snapshot).
-6. To stop the stream, go back to the SSH terminal and press `Ctrl + C`.
 
 > The streamer needs to be started again after a printer restart. No configuration files are changed and the existing camera services are left running. The stream has no login, so only use it on the printer's local network. We still need to check that it works alongside AI failure detection.
 
