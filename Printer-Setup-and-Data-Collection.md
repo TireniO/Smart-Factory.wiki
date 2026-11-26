@@ -1,4 +1,50 @@
-# Printer Setup and Data Collection
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Printer Setup and Data Collection</h1>
+<p>This page explains everything we've done with the printers so far: how we got into them, how we record their data and energy use, where the scripts run, and all the problems we ran into. If you need to set something up again or fix something, start here.</p>
+<blockquote>
+<p>No passwords, Google URLs or other secrets are on this page because the repo is public. The printers' root passwords are on their touchscreens. For anything else, ask the team.</p>
+</blockquote>
+<hr>
+<h2>Contents</h2>
+<ol>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#1-the-big-picture">The big picture</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#2-getting-on-the-network">Getting on the network</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#3-getting-into-each-printer">Getting into each printer</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#4-measuring-power-with-shelly-plugs">Measuring power with Shelly plugs</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#5-the-logger-scripts">The logger scripts</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#6-where-the-loggers-run-hosting">Where the loggers run (hosting)</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#7-seeing-and-downloading-the-data">Seeing and downloading the data</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#8-problems-we-hit-and-how-we-fixed-them">Problems we hit and how we fixed them</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#9-where-we-are-now-and-whats-next">Where we are now and what's next</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#10-viewing-the-k1-camera-in-a-browser">Viewing the K1 camera in a browser</a></li>
+<li><a href="https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#11-viewing-the-k2-plus-camera-go2rtc">Viewing the K2 Plus camera (go2rtc)</a></li>
+</ol>
+<hr>
+<h2>1. The big picture</h2>
+<p>For every print, we want two things recorded at the same time:</p>
+
+What | Examples | Where it comes from
+-- | -- | --
+What the printer is doing | Temperatures, how hard the heaters are working, fans, position, progress | The printer itself, through its web API
+How much power it's using | Watts, volts, amps, total energy | A Shelly smart plug between the printer and the wall
+
+
+<p>To record 30 seconds (needs ffmpeg, <code>winget install ffmpeg</code>):</p>
+<pre><code>ffmpeg -rtsp_transport tcp -i rtsp://localhost:8554/k2 -t 30 -c copy K2_test.mp4
+</code></pre>
+<h3>Things to know</h3>
+<ul>
+<li><strong>Only one connection at a time.</strong> The K2 only lets one thing connect to its camera. Run go2rtc on <strong>one</strong> laptop only. Everyone else can watch through it at <code>http://&lt;that laptop's IP&gt;:1984</code> (find the IP with <code>ipconfig</code>). The host laptop's firewall has to allow go2rtc.</li>
+<li>This also means the Creality app and go2rtc can't both use the camera at the same time.</li>
+<li><strong>If it doesn't work on another laptop:</strong> make sure go2rtc is closed on every other laptop, right-click <code>go2rtc.exe</code> and <code>go2rtc.yaml</code> → Properties → tick <strong>Unblock</strong>, allow go2rtc in Windows Firewall, and check you're on the printer Wi-Fi.</li>
+<li>go2rtc also runs on the Raspberry Pi, so once the Pi arrives it will run go2rtc permanently, and the failure detector and everyone else will view the camera through the Pi.</li>
+<li>We first tried a Python WebRTC script (<code>aiortc</code>). It found the camera and got as far as connecting, but the K2 never finished the secure handshake with it, so go2rtc is the way in.</li>
+</ul>
+<hr>
+<p><strong>Related:</strong> [[Lab Log 2026_10_23]] · [[Lab Log 2026_10_30]] · [[Lab Log 2026_11_13]] · [[Lab Log 2026_11_26]] · Back to [[Home]]</p></body></html><!--EndFragment-->
+</body>
+</html># Printer Setup and Data Collection
 
 This page explains everything we've done with the printers so far: how we got into them, how we record their data and energy use, where the scripts run, and all the problems we ran into. If you need to set something up again or fix something, start here.
 
@@ -7,16 +53,17 @@ This page explains everything we've done with the printers so far: how we got in
 ---
 
 ## Contents
-1. [The big picture](#1-the-big-picture)
-2. [Getting on the network](#2-getting-on-the-network)
-3. [Getting into each printer](#3-getting-into-each-printer)
-4. [Measuring power with Shelly plugs](#4-measuring-power-with-shelly-plugs)
-5. [The logger scripts](#5-the-logger-scripts)
-6. [Where the loggers run (hosting)](#6-where-the-loggers-run-hosting)
-7. [Seeing and downloading the data](#7-seeing-and-downloading-the-data)
-8. [Problems we hit and how we fixed them](#8-problems-we-hit-and-how-we-fixed-them)
-9. [Where we are now and what's next](#9-where-we-are-now-and-whats-next)
-10. [Viewing the K1 camera in a browser](#10-viewing-the-k1-camera-in-a-browser)
+1. [[The big picture](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#1-the-big-picture)](#1-the-big-picture)
+2. [[Getting on the network](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#2-getting-on-the-network)](#2-getting-on-the-network)
+3. [[Getting into each printer](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#3-getting-into-each-printer)](#3-getting-into-each-printer)
+4. [[Measuring power with Shelly plugs](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#4-measuring-power-with-shelly-plugs)](#4-measuring-power-with-shelly-plugs)
+5. [[The logger scripts](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#5-the-logger-scripts)](#5-the-logger-scripts)
+6. [[Where the loggers run (hosting)](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#6-where-the-loggers-run-hosting)](#6-where-the-loggers-run-hosting)
+7. [[Seeing and downloading the data](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#7-seeing-and-downloading-the-data)](#7-seeing-and-downloading-the-data)
+8. [[Problems we hit and how we fixed them](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#8-problems-we-hit-and-how-we-fixed-them)](#8-problems-we-hit-and-how-we-fixed-them)
+9. [[Where we are now and what's next](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#9-where-we-are-now-and-whats-next)](#9-where-we-are-now-and-whats-next)
+10. [[Viewing the K1 camera in a browser](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#10-viewing-the-k1-camera-in-a-browser)](#10-viewing-the-k1-camera-in-a-browser)
+11. [[Viewing the K2 Plus camera (go2rtc)](https://claude.ai/chat/bccf9c72-fd93-4db0-91ab-b2f4520150f1?artifact=0ecc192b-4244-4291-bfb1-a65c055144af#11-viewing-the-k2-plus-camera-go2rtc)](#11-viewing-the-k2-plus-camera-go2rtc)
 
 ---
 
@@ -37,6 +84,7 @@ A small Python script (the **logger**) runs all the time, watches the printer, a
  │  K2 Plus (.3)  runs: its own logger                  │
  │                      a logger for the SL1S too       │
  │  K1 (.4)       runs: its own logger                  │
+ │  Shelly plug (.11) on the K1, read by its logger     │
  │  SL1S (.8)     read over Wi-Fi by the K2 Plus        │
  │  Shelly plug (.9) on the K2 Plus, read by its logger │
  └──────────────────────────────────────────────────────┘
@@ -57,6 +105,7 @@ A small Python script (the **logger**) runs all the time, watches the printer, a
 | Prusa SL1S | 192.168.1.8 | Resin printer | PrusaLink (normal web page) |
 | Prusa CW1S | none | Wash and cure station | No network, so plug only |
 | Shelly plug (K2 Plus) | 192.168.1.9 | Smart plug | Its own little API |
+| Shelly plug (K1) | 192.168.1.11 | Smart plug | Its own little API |
 
 > **The IPs can change** when the router or a printer restarts (the K2 Plus has jumped between .3 and .4 already). If a link stops working, check the printer's touchscreen: **Settings → Network**. We still need to fix the IPs on the router.
 
@@ -325,7 +374,33 @@ sh install_k1.sh
 ```
 
 - Files go to `/usr/data/printer_data/logs/smartfactory/`.
-- No plug yet. When we get one, run it again with `SHELLY_IP=<plug IP> sh install_k1.sh`.
+- For a fresh install with the plug, use `SHELLY_IP=192.168.1.11 sh install_k1.sh`.
+
+#### Adding the plug to a K1 logger that's already installed (what we did on 26 Nov)
+
+The K1 logger's start-up settings are in `/usr/data/smartfactory/run.sh`. Before the plug arrived it ran with `--shelly ""` (no plug), so the power columns were empty.
+
+```
+ssh root@192.168.1.4
+
+# check the K1 can reach the plug
+python3 -c "import urllib.request as u; print(u.urlopen('http://192.168.1.11/rpc/Switch.GetStatus?id=0', timeout=3).read()[:200])"
+
+# see the current setting
+grep -n shelly /usr/data/smartfactory/run.sh
+
+# put the plug's IP in
+sed -i 's/--shelly ""/--shelly "192.168.1.11"/' /usr/data/smartfactory/run.sh
+
+# restart the logger so it picks it up
+/etc/init.d/S99smartfactory_logger stop
+/etc/init.d/S99smartfactory_logger start
+
+# check: the line should end with --shelly 192.168.1.11
+ps | grep -i log_watch | grep -v grep
+```
+
+> The K1 is still on the older logger version, which marks cut-off files with `_INCOMPLETE` in the name instead of using the `incomplete/` folder. It still needs updating to v1.3.0.
 
 ### SL1S (runs on the K2 Plus)
 
@@ -416,6 +491,12 @@ The warm-up used about **half** the energy of this short print and caused nearly
 | Plug said 405 even though the data got there | The plug follows Google's redirect the wrong way | Told the plug script to treat 405 as success |
 | Power missing from most rows (68 of 594) | The plug was busy sending to Google and too slow to answer the logger | Turned off the Google script; the logger now reads the plug directly (717 of 717) |
 | A CSV kept growing after the print | A heater was left on with no print, and the logger counts heaters as "busy" | v1.3.0 stops after 10 minutes of heating with nothing printing |
+| K1 files had no power data | The K1 logger was running with `--shelly ""` (no plug set) | Added the K1 plug's IP (.11) to `run.sh` and restarted the logger |
+| The dragon CSV looked stuck as `.partial` | The K1's copy was actually complete; the `.partial` came from the K2, which runs v1.3.0 | Still to check on the K2 (was the logger stopped, or the printer turned off before the 5-minute cool-down?) |
+| Couldn't find the K2 camera in Moonraker or at `/webcam/?action=stream` | The K2 doesn't use a normal stream. Creality's `cam_app` and WebRTC service send it on port 8000 | Use go2rtc (section 11) |
+| Python WebRTC script (`aiortc`) connected but never got video | The K2's WebRTC never completed the secure handshake with `aiortc`, even with the firewall off | Switched to go2rtc, which works first time |
+| Camera works on one laptop but not two at once | The K2 only allows one camera connection at a time | Run go2rtc on one machine only; everyone else views through it |
+| go2rtc didn't work on a second laptop | Windows blocked the downloaded file / firewall / camera already in use | Unblock the files, allow go2rtc in the firewall, close go2rtc on the other laptop |
 | Confusing file names, unfinished files mixed in | Recording started before the model name was known | v1.3.0 adds the model name at the end and moves unfinished files to `incomplete/` |
 
 ---
@@ -425,10 +506,14 @@ The warm-up used about **half** the energy of this short print and caused nearly
 | What | Status |
 |---|---|
 | K2 Plus logger with power | Running |
-| K1 logger | Running (no plug yet) |
+| K1 logger | Running, plug added (.11) on 26 Nov; check the next print has power |
+| K1 logger version | Still on the older version; needs updating to v1.3.0 |
 | SL1S logger (on the K2 Plus) | Running (no plug yet) |
 | Logger v1.3.0 fixes | Ready, needs installing and testing at the lab |
-| Shelly plugs for K1, SL1S and CW1S | Ordered, coming in 1–2 weeks |
+| Shelly plug for K1 | Set up at 192.168.1.11 |
+| Shelly plugs for SL1S and CW1S | Still to set up |
+| K2 Plus camera | Working through go2rtc (section 11) |
+| K1 camera | Working through mjpg_streamer (section 10); to add to go2rtc |
 | CW1S power logging | Once its plug arrives |
 | Raspberry Pi server | Planned: one always-on Pi runs all the loggers and reads every printer over Wi-Fi, so nothing has to run on the printers |
 | Fixed IPs on the router | Still to do |
@@ -453,6 +538,47 @@ The K1 has a Creality AI camera installed. We can use the MJPEG streamer already
 
 > The streamer needs to be started again after a printer restart. No configuration files are changed and the existing camera services are left running. The stream has no login, so only use it on the printer's local network. We still need to check that it works alongside AI failure detection.
 
+## 11. Viewing the K2 Plus camera (go2rtc)
+
+The K2 Plus camera **doesn't** show up in Moonraker, and the usual `/webcam/?action=stream` link doesn't work. Creality runs it through its own services (`cam_app` and `webrtc`), which send the video over **WebRTC** on **port 8000** at `/call/webrtc_local`. A browser can't open that directly, so we use a free tool called **go2rtc**, which connects to it and turns it into normal links.
+
+### Setting it up (Windows)
+
+1. Connect your laptop to the **printer router's Wi-Fi**.
+2. Download `go2rtc_win64.zip` from https://github.com/AlexxIT/go2rtc/releases/latest (under **Assets**) and extract it into a folder.
+3. In the same folder, make a file called `go2rtc.yaml` (in Notepad, Save As → "All files", so it isn't `go2rtc.yaml.txt`) containing:
+
+   ```yaml
+   streams:
+     k2: webrtc:http://192.168.1.3:8000/call/webrtc_local#format=creality
+   ```
+
+4. Double-click `go2rtc.exe`. If Windows warns you, click **More info → Run anyway**. If it asks about the firewall, click **Allow**. Leave the black window open.
+5. Open **http://localhost:1984** in your browser and click **stream** next to `k2`.
+
+### Useful links (while go2rtc is running)
+
+| What | Link |
+|---|---|
+| Live view and stream list | `http://localhost:1984` |
+| Single photo (what the detector will use) | `http://localhost:1984/api/frame.jpeg?src=k2` |
+| MJPEG stream | `http://localhost:1984/api/stream.mjpeg?src=k2` |
+| RTSP stream (for recording) | `rtsp://localhost:8554/k2` |
+
+To record 30 seconds (needs ffmpeg, `winget install ffmpeg`):
+
+```
+ffmpeg -rtsp_transport tcp -i rtsp://localhost:8554/k2 -t 30 -c copy K2_test.mp4
+```
+
+### Things to know
+
+- **Only one connection at a time.** The K2 only lets one thing connect to its camera. Run go2rtc on **one** laptop only. Everyone else can watch through it at `http://<that laptop's IP>:1984` (find the IP with `ipconfig`). The host laptop's firewall has to allow go2rtc.
+- This also means the Creality app and go2rtc can't both use the camera at the same time.
+- **If it doesn't work on another laptop:** make sure go2rtc is closed on every other laptop, right-click `go2rtc.exe` and `go2rtc.yaml` → Properties → tick **Unblock**, allow go2rtc in Windows Firewall, and check you're on the printer Wi-Fi.
+- go2rtc also runs on the Raspberry Pi, so once the Pi arrives it will run go2rtc permanently, and the failure detector and everyone else will view the camera through the Pi.
+- We first tried a Python WebRTC script (`aiortc`). It found the camera and got as far as connecting, but the K2 never finished the secure handshake with it, so go2rtc is the way in.
+
 ---
 
-**Related:** [[Lab Log 2026_10_23]] · [[Lab Log 2026_10_30]] · [[Lab Log 2026_11_13]] · Back to [[Home]]
+**Related:** [[Lab Log 2026_10_23]] · [[Lab Log 2026_10_30]] · [[Lab Log 2026_11_13]] · [[Lab Log 2026_11_26]] · Back to [[Home]]
